@@ -1,0 +1,28 @@
+```mermaid
+flowchart TD
+  user[UserBrowser] --> ui[ReactUI]
+
+  ui --> auth[PuterAuth]
+  ui --> fs[PuterFS]
+  ui --> kv[PuterKV]
+  ui --> ai[PuterAI]
+
+  subgraph agentFlow [AssessmentAgentFlow]
+    extract[ExtractSkills] --> ask[GenerateQuestion]
+    ask --> eval[EvaluateAnswer]
+    eval --> score[AggregateScore]
+    score --> plan[GenerateLearningPlan]
+  end
+
+  ui --> extract
+  extract --> ai
+  ask --> ai
+  eval --> ai
+  plan --> ai
+
+  ui --> fs
+  ui --> kv
+  kv --> ui
+  fs --> ui
+```
+
